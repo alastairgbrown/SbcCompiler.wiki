@@ -1,60 +1,51 @@
-`
-/****************************************************************************/
-SBC 6-bit and 5-bit Instruction Set Architecture for 18 bit and for
-20 bit FPGA memory architectures
-/****************************************************************************/
+# SBC 6-bit and 5-bit Instruction Set Architecture for 18 bit and for 20 bit FPGA memory architectures
 
 Registers in the processor
-PC = Program Counter
-SLOT = Instruction Slot pointer - log2(data path), typically 2 bits
-RA = Top of stack and RA register
-RB = Next in stack and RB register
-RC = Lowest stack register
-RX = Index register
-RK = Prefix register
-RI = IRQ return address register
-cf = carry flag, boolean
-ef = extend flag, boolean, indicated last opcode was EXT otherwise 0
-pf = prefix flag, indicated last opcode was PFX otherwise 0
-irqf = IRQ flag, set when IRQ has been accepted and jumped to. cleared with
-         IRQ opcode which also loads return address
+* PC = Program Counter
+* SLOT = Instruction Slot pointer - log2(data path), typically 2 bits
+* RA = Top of stack and RA register
+* RB = Next in stack and RB register
+* RC = Lowest stack register
+* RX = Index register
+* RK = Prefix register
+* RI = IRQ return address register
+* cf = carry flag, boolean
+* ef = extend flag, boolean, indicated last opcode was EXT otherwise 0
+* pf = prefix flag, indicated last opcode was PFX otherwise 0
+* irqf = IRQ flag, set when IRQ has been accepted and jumped to. cleared with IRQ opcode which also loads return address
 
-/****************************************************************************/
-$inst is the 5/6-bit opcode in the current word pointed to by SLOT
-$signed() means make a sign extended result
-$float() means return floating point
-$integer() means return integer
-$next_address is the next {PC, SLOT} address
-$mask is 0xf for ISA5 and 0x1f for ISA6
-$msb are the most significant bits
-$lsb are the least significant bits
+* $inst is the 5/6-bit opcode in the current word pointed to by SLOT
+* $signed() means make a sign extended result
+* $float() means return floating point
+* $integer() means return integer
+* $next_address is the next {PC, SLOT} address
+* $mask is 0xf for ISA5 and 0x1f for ISA6
+* $msb are the most significant bits
+* $lsb are the least significant bits
 
-Registers with a tick after them e.g. RA' are the value after the opcode is
-executed.
-Registers or flags with a tilde (~) before mean the bitwise inverse.
-<<< means signed shift left
+* Registers with a tick after them e.g. RA' are the value after the opcode is
+* executed.
+* Registers or flags with a tilde (~) before mean the bitwise inverse.
+* <<< means signed shift left
 
 /****************************************************************************/
 Floating Point is FP20 and FP18 depending on architecture
 FP18 is 1 sign bit, 6 exponent bits and 11 (+1) mantissa bits
 FP20 is 1 sign bit, 7 exponent bits and 12 (+1) mantissa bits
 
-//////////////////////////////////////////////////////////////////////////////
-/****************************************************************************/
-OPCODE   HEX CODE          DESCRIPTION
-/****************************************************************************/
-PFX      0x00 ..0x0f       Prefix RK
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = (pf == 1) ? ((RK <<< 4) | ($inst & $mask)) : $signed($inst & $mask);
-PC' = $next_address
-SLOT' = $next_address
-pf' = 1
-cf' = unchanged
-ef' = 0
+# OPCODES
+
+## PFX      0x00 ..0x0f       Prefix RK
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RK' = (pf == 1) ? ((RK <<< 4) | ($inst & $mask)) : $signed($inst & $mask);
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 1
+* cf' = unchanged
+* ef' = 0
 
 /****************************************************************************/
 PSH      0x10              Push to stack
