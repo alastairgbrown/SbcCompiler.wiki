@@ -1,5 +1,7 @@
 # SBC 6-bit and 5-bit Instruction Set Architecture for 18 bit and for 20 bit FPGA memory architectures
 
+***
+
 Registers in the processor
 * PC = Program Counter
 * SLOT = Instruction Slot pointer - log2(data path), typically 2 bits
@@ -13,6 +15,9 @@ Registers in the processor
 * ef = extend flag, boolean, indicated last opcode was EXT otherwise 0
 * pf = prefix flag, indicated last opcode was PFX otherwise 0
 * irqf = IRQ flag, set when IRQ has been accepted and jumped to. cleared with IRQ opcode which also loads return address
+
+***
+
 Notes
 * $inst is the 5/6-bit opcode in the current word pointed to by SLOT
 * $signed() means make a sign extended result
@@ -26,6 +31,7 @@ Notes
 * Registers or flags with a tilde (~) before mean the bitwise inverse.
 * <<< means signed shift left
 
+***
 
 Floating Point is FP20 and FP18 depending on architecture
 FP18 is 1 sign bit, 6 exponent bits and 11 (+1) mantissa bits
@@ -443,20 +449,21 @@ FP20 is 1 sign bit, 7 exponent bits and 12 (+1) mantissa bits
 *  cf' = unchanged
 *  ef' = 0
 
-             cc=00   cc=01   cc=10    cc=11
-cc 0000      PFX0    PSH     LDX      ADD      
-cc 0001      PFX1    SWP     STX      ADC
-cc 0010      PFX2    DUP     SWX      SUB
-cc 0011      PFX3    POP     AKX      AGB
-cc 0100      PFX4    JMP     LDY      AND
-cc 0101      PFX5    JPZ     STY      IOR
-cc 0110      PFX6    JSR     SWY      XOR
-cc 0111      PFX7    NOP     AKY      MLT
-cc 1000      PFX8    IRQ     AKA      DIV
-cc 1001      PFX9    LDA     SHR      
-cc 1010      PFXA    STA     SHL      
-cc 1011      PFXB            ZEQ      FPA
-cc 1100      PFXC            LSR      FPM
-cc 1101      PFXD                     FPD
-cc 1110      PFXE                     I2F
-cc 1111      PFXF                     F2I
+               cc=00   cc=01   cc=10    cc=11
+  cc 0000      PFX0    PSH     LDX      ADD       
+  cc 0001      PFX1    SWP     STX      ADC
+  cc 0010      PFX2    DUP     SWX      SUB
+  cc 0011      PFX3    POP     AKX      AGB
+  cc 0100      PFX4    JMP     LDY      AND
+  cc 0101      PFX5    JPZ     STY      IOR
+  cc 0110      PFX6    JSR     SWY      XOR
+  cc 0111      PFX7    NOP     AKY      MLT
+  cc 1000      PFX8    IRQ     AKA      DIV
+  cc 1001      PFX9    LDA     SHR      
+  cc 1010      PFXA    STA     SHL      
+  cc 1011      PFXB            ZEQ      FPA
+  cc 1100      PFXC            LSR      FPM
+  cc 1101      PFXD                     FPD
+  cc 1110      PFXE                     I2F
+  cc 1111      PFXF                     F2I
+ 
