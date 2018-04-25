@@ -1,31 +1,30 @@
-/****************************************************************************/
-SBC 6-bit and 5-bit Instruction Set Architecture for 18 bit and for
-20 bit FPGA memory architectures
-/****************************************************************************/
+# SBC 6-bit and 5-bit Instruction Set Architecture for 18 bit and for 20 bit FPGA memory architectures
 
 Registers in the processor
-PC = Program Counter
-SLOT = Instruction Slot pointer - log2(data path), typically 2 bits
-RA = Top of stack and RA register
-RB = Next in stack and RB register
-RC = Lowest stack register
-RX = Index register
-RY = Index Register
-RK = Prefix register
-RI = IRQ return address register
-cf = carry flag, boolean
-ef = extend flag, boolean, indicated last opcode was EXT otherwise 0
-pf = prefix flag, indicated last opcode was PFX otherwise 0
-irqf = IRQ flag, set when IRQ has been accepted and jumped to. cleared with
-         IRQ opcode which also loads return address
+* PC = Program Counter
+* SLOT = Instruction Slot pointer - log2(data path), typically 2 bits
+* RA = Top of stack and RA register
+* RB = Next in stack and RB register
+* RC = Lowest stack register
+* RX = Index register
+* RY = Index Register
+* RK = Prefix register
+* RI = IRQ return address register
+* cf = carry flag, boolean
+* ef = extend flag, boolean, indicated last opcode was EXT otherwise 0
+* pf = prefix flag, indicated last opcode was PFX otherwise 0
+* irqf = IRQ flag, set when IRQ has been accepted and jumped to. cleared with IRQ opcode which also loads return address
 
-/****************************************************************************/
+***
+NOTES :
+
 Every opcode word fetch the processor checks the IRQ inputs bits.  If one of
 the bits is set and irqf is not already set and a prefix is not in action then
 irqf is set and the program control jumps to address 0x0.  The return address
 is put in RI.  When RI is read the irqf flag is cleared.
 
-/****************************************************************************/
+***
+
 $inst is the 5/6-bit opcode in the current word pointed to by SLOT
 $signed() means make a sign extended result
 $float() means return floating point
