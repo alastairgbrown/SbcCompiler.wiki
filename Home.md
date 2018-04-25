@@ -450,20 +450,20 @@ FP20 is 1 sign bit, 7 exponent bits and 12 (+1) mantissa bits
 *  ef' = 0
 
                cc=00   cc=01   cc=10    cc=11
-  cc 0000      PFX0    PSH     LDX      ADD       
-  cc 0001      PFX1    SWP     STX      ADC
-  cc 0010      PFX2    DUP     SWX      SUB
-  cc 0011      PFX3    POP     AKX      AGB
-  cc 0100      PFX4    JMP     LDY      AND
-  cc 0101      PFX5    JPZ     STY      IOR
-  cc 0110      PFX6    JSR     SWY      XOR
-  cc 0111      PFX7    NOP     AKY      MLT
-  cc 1000      PFX8    IRQ     AKA      DIV
-  cc 1001      PFX9    LDA     SHR      
-  cc 1010      PFXA    STA     SHL      
-  cc 1011      PFXB            ZEQ      FPA
-  cc 1100      PFXC            LSR      FPM
-  cc 1101      PFXD                     FPD
-  cc 1110      PFXE                     I2F
-  cc 1111      PFXF                     F2I
+           cc 0000      PFX0    PSH     LDX      ADD       
+           cc 0001      PFX1    SWP     STX      ADC
+           cc 0010      PFX2    DUP     SWX      SUB
+           cc 0011      PFX3    POP     AKX      AGB
+           cc 0100      PFX4    JMP     LDY      AND
+           cc 0101      PFX5    JPZ     STY      IOR
+           cc 0110      PFX6    JSR     SWY      XOR
+           cc 0111      PFX7    NOP     AKY      MLT
+           cc 1000      PFX8    IRQ     AKA      DIV
+           cc 1001      PFX9    LDA     SHR      
+           cc 1010      PFXA    STA     SHL      
+           cc 1011      PFXB            ZEQ      FPA
+           cc 1100      PFXC            LSR      FPM
+           cc 1101      PFXD                     FPD
+           cc 1110      PFXE                     I2F
+           cc 1111      PFXF                     F2I
  
