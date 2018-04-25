@@ -449,21 +449,20 @@ FP20 is 1 sign bit, 7 exponent bits and 12 (+1) mantissa bits
 *  cf' = unchanged
 *  ef' = 0
 
-               cc=00   cc=01   cc=10    cc=11
-           cc 0000      PFX0    PSH     LDX      ADD       
-           cc 0001      PFX1    SWP     STX      ADC
-           cc 0010      PFX2    DUP     SWX      SUB
-           cc 0011      PFX3    POP     AKX      AGB
-           cc 0100      PFX4    JMP     LDY      AND
-           cc 0101      PFX5    JPZ     STY      IOR
-           cc 0110      PFX6    JSR     SWY      XOR
-           cc 0111      PFX7    NOP     AKY      MLT
-           cc 1000      PFX8    IRQ     AKA      DIV
-           cc 1001      PFX9    LDA     SHR      
-           cc 1010      PFXA    STA     SHL      
-           cc 1011      PFXB            ZEQ      FPA
-           cc 1100      PFXC            LSR      FPM
-           cc 1101      PFXD                     FPD
-           cc 1110      PFXE                     I2F
-           cc 1111      PFXF                     F2I
+        PFX0 = 0x00,    PSH = 0x10,     LDX = 0x20,      ADD = 0x30,     
+        PFX1 = 0x01,    SWP = 0x11,     STX = 0x21,      ADC = 0x31,
+        PFX2 = 0x02,    DUP = 0x12,     SWX = 0x22,      SUB = 0x32,
+        PFX3 = 0x03,    POP = 0x13,     AKX = 0x23,      AGB = 0x33,
+        PFX4 = 0x04,    JMP = 0x14,     LDY = 0x24,      AND = 0x34,
+        PFX5 = 0x05,    JPZ = 0x15,     STY = 0x25,      IOR = 0x35,
+        PFX6 = 0x06,    JSR = 0x16,     SWY = 0x26,      XOR = 0x36,
+        PFX7 = 0x07,    NOP = 0x17,     AKY = 0x27,      MLT = 0x37,
+        PFX8 = 0x08,    IRQ = 0x18,     AKA = 0x28,      DIV = 0x38,
+        PFX9 = 0x09,    LDA = 0x19,     SHR = 0x29,       
+        PFXA = 0x0A,    STA = 0x1A,     SHL = 0x2A,       
+        PFXB = 0x0B,                    ZEQ = 0x2B,      FPA = 0x3B,
+        PFXC = 0x0C,                    LSR = 0x2C,      FPM = 0x3C,
+        PFXD = 0x0D,                                     FPD = 0x3D,
+        PFXE = 0x0E,                                     I2F = 0x3E,
+        PFXF = 0x0F,                                     F2I = 0x3F,
  
