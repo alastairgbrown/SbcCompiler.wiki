@@ -337,6 +337,7 @@ and do not need an EXT opcode to precede them.
 * RB' = unchanged
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -350,6 +351,7 @@ and do not need an EXT opcode to precede them.
 * RB' = unchanged
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -493,6 +495,7 @@ and do not need an EXT opcode to precede them.
 * RB' = $rem($signed(RB) / $signed(RA))
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -534,6 +537,7 @@ and do not need an EXT opcode to precede them.
 * RB' = RC
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * RI' = unchanged
 * PC' = $next_address
