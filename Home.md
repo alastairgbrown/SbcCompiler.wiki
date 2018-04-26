@@ -479,6 +479,7 @@ and do not need an EXT opcode to precede them.
 * RB' = $lsb($signed(RB) * $signed(RA))
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -487,130 +488,120 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-/****************************************************************************/
-DIV      0x37              Full signed divide of RB and RA
-/----------------------------------------------------------------------------/
-RA' = $quot($signed(RB) / $signed(RA)) 
-RB' = $rem($signed(RB) / $signed(RA))
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## DIV      0x37              Full signed divide of RB and RA
+* RA' = $quot($signed(RB) / $signed(RA)) 
+* RB' = $rem($signed(RB) / $signed(RA))
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-SHR      0x38              Full barrel shift right RA >> RB
-/----------------------------------------------------------------------------/
-RA' = RA >> RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## SHR      0x38              Full barrel shift right RA >> RB
+* RA' = RA >> RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-SHL      0x39              Full barrel shift left RA << RB
-/----------------------------------------------------------------------------/
-RA' = RA << RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## SHL      0x39              Full barrel shift left RA << RB
+* RA' = RA << RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-FPA      0x3B              Float Add
-/----------------------------------------------------------------------------/
-RA' = $float(RA + RB)
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## FPA      0x3B              Float Add
+* RA' = $float(RA + RB)
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-FPM      0x3C              Float Multiply
-/----------------------------------------------------------------------------/
-RA' = $float(RA * RB)
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## FPM      0x3C              Float Multiply
+* RA' = $float(RA * RB)
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-FPD      0x3D              Float Divide
-/----------------------------------------------------------------------------/
-RA' = $float(RA / RB)
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## FPD      0x3D              Float Divide
+* RA' = $float(RA / RB)
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-I2F      0x3E              Integer To Float
-/----------------------------------------------------------------------------/
-RA' = $float(RA)
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## I2F      0x3E              Integer To Float
+* RA' = $float(RA)
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-F2I      0x3F              Float To Integer
-/----------------------------------------------------------------------------/
-RA' = $integer(RA)
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## F2I      0x3F              Float To Integer
+* RA' = $integer(RA)
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
 ***
 
