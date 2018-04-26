@@ -49,7 +49,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 # OPCODES
 
 ## PFX      0x00 ..0x0f       Prefix RK
-
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -64,7 +63,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## PSH      0x10              Push to stack
-
 * RA' = RK
 * RB' = RA
 * RC' = RB
@@ -79,7 +77,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## POP      0x11              Pop stack item
-
 * RA' = RB
 * RB' = RC
 * RC' = unchanged
@@ -94,7 +91,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## SWP      0x12              Swap Stack
-
 * RA' = RB
 * RB' = RA
 * RC' = unchanged
@@ -109,7 +105,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## DUP      0x13              Duplicate Stack
-
 * RA' = unchanged
 * RB' = RA
 * RC' = RB
@@ -124,7 +119,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## JMP      0x14              Jump to RK
-
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -138,7 +132,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## JPZ      0x15              Jump if RA==0 to RK
-
 * RA' = (RA == 0) ? RB : RA
 * RB' = (RA == 0) ? RC : RB
 * RC' = unchanged
@@ -152,7 +145,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## JSR      0x16              Jump to subroutine
-
 * RA' = $next_address
 * RB' = unchanged
 * RC' = unchanged
@@ -166,7 +158,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## NOP      0x17              No-Operation
-
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -180,7 +171,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## IRQ      0x18              push IRQ return address
-
 * RA' = RI
 * RB' = RA
 * RC' = RB
@@ -196,7 +186,6 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = 0
 
 ## ZEQ      0x19              Test for RA == 0
-
 * RA' = (RA == 0) ? 1 : 0
 * RB' = unchanged
 * RC' = unchanged
@@ -216,7 +205,6 @@ is the ALU opcode.  In the 6 bit opcode set the ALU are functions 0x30->0x3f
 and do not need an EXT opcode to precede them.
 
 ## EXT      0x1F              Extend Opcode (not needed for ISA6)
-
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -229,11 +217,9 @@ and do not need an EXT opcode to precede them.
 * cf' = unchanged
 * ef' = if ISA5 then 1 else n/a
 * irqf' = unchanged
-
 ***
 
 ## LDX      0x20              Load RA from $mem(RX+RK)
-
 * RA' = $mem(RX + $signed(RK))
 * RB' = RA
 * RC' = RB
@@ -247,195 +233,175 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-/****************************************************************************/
-STX      0x21              Store RA to $mem(RX+RK)
-/----------------------------------------------------------------------------/
-RA' = RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## STX      0x21              Store RA to $mem(RX+RK)
+* RA' = RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-SWX      0x22              Swap RA and RX
-/----------------------------------------------------------------------------/
-RA' = RX
-RB' = unchanged
-RC' = unchanged
-RX' = RA
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## SWX      0x22              Swap RA and RX
+* RA' = RX
+* RB' = unchanged
+* RC' = unchanged
+* RX' = RA
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-AKX      0x23              Add RK to RX
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = RX + $signed(RK)
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## AKX      0x23              Add RK to RX
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = RX + $signed(RK)
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-LDY      0x24              Load RA from $mem(RY+RK)
-/----------------------------------------------------------------------------/
-RA' = $mem(RY + $signed(RK))
-RB' = RA
-RC' = RB
-RX' = unchanged
-RY' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## LDY      0x24              Load RA from $mem(RY+RK)
+* RA' = $mem(RY + $signed(RK))
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-STY      0x25              Store RA to $mem(RY+RK)
-/----------------------------------------------------------------------------/
-RA' = RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RY' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## STY      0x25              Store RA to $mem(RY+RK)
+* RA' = RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-SWY      0x26              Swap RA and RY
-/----------------------------------------------------------------------------/
-RA' = RY
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RY' = RA
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## SWY      0x26              Swap RA and RY
+* RA' = RY
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = RA
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-AKY      0x27              Add RK to RY
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RY' = RY + $signed(RK)
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## AKY      0x27              Add RK to RY
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = RY + $signed(RK)
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-LDA      0x28              Load RA from $mem(RA+RK)
-/----------------------------------------------------------------------------/
-RA' = $mem(RA + $signed(RK))
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## LDA      0x28              Load RA from $mem(RA+RK)
+* RA' = $mem(RA + $signed(RK))
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-STA      0x29              Store RB to $mem(RA+RK)
-/----------------------------------------------------------------------------/
-RA' = RC
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## STA      0x29              Store RB to $mem(RA+RK)
+* RA' = RC
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-AKA      0x2A              Add RK to RA
-/----------------------------------------------------------------------------/
-RA' = RA + $signed(RK)
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RY' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## AKA      0x2A              Add RK to RA
+* RA' = RA + $signed(RK)
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-MVD      0x2B              Move data from $mem(RC++) = $mem(RB++); RA--;
-/----------------------------------------------------------------------------/
-RA' = RA--
-RB' = RB++
-RC' = RC++
-RX' = unchanged
-RY' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## MVD      0x2B              Move data from $mem(RC++) = $mem(RB++); RA--;
+* RA' = RA--
+* RB' = RB++
+* RC' = RC++
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
+***
 ALU Opcodes are below - all operate in one cycle (after EXT for ISA5)
-/****************************************************************************/
+***
 
-/****************************************************************************/
-ADD      0x30              Signed Add RB to RA with carry out
-/----------------------------------------------------------------------------/
-RA' = $signed(RB) + $signed(RA)
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = carry out
-ef' = 0
-irqf' = unchanged
+## ADD      0x30              Signed Add RB to RA with carry out
+* RA' = $signed(RB) + $signed(RA)
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = carry out
+* ef' = 0
+* irqf' = unchanged
 
 /****************************************************************************/
 SUB      0x31              Signed Subtract RB from RA with carry out
@@ -652,19 +618,21 @@ cf' = unchanged
 ef' = 0
 irqf' = unchanged
 
-//////////////////////////////////////////////////////////////////////////////
-ISA5     MSBITS 00 PFX 0x0..0x7
-ISA6     MSBITS 00 PFX 0x0..0xF
+***
 
-                           EXT   EXT   EXT
-ISA5      01    10    11    00    01    10
-ISA6     010   011   100   101   110   111
-         ---------------------------------
-000      PSH   IRQ   LDX   STA   ADD   SHR
-001      POP   ZEQ   STX   AKA   SUB   SHL
-010      SWP         SWX   MVD   AGB      
-011      DUP         AKX         AND   FPA
-100      JMP         LDY         IOR   FPM
-101      JPZ         STY         XOR   FPD
-110      JSR         AKY         MLT   I2F
-111      NOP   EXT*  LDA         DIV   F2I
+   ISA5     MSBITS 00 PFX 0x0..0x7
+   ISA6     MSBITS 00 PFX 0x0..0xF
+***
+                              EXT   EXT   EXT
+   ISA5      01    10    11    00    01    10
+   ISA6     010   011   100   101   110   111
+***
+   000      PSH   IRQ   LDX   STA   ADD   SHR
+   001      POP   ZEQ   STX   AKA   SUB   SHL
+   010      SWP         SWX   MVD   AGB      
+   011      DUP         AKX         AND   FPA
+   100      JMP         LDY         IOR   FPM
+   101      JPZ         STY         XOR   FPD
+   110      JSR         AKY         MLT   I2F
+   111      NOP   EXT*  LDA         DIV   F2I
+***
