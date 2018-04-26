@@ -389,7 +389,7 @@ and do not need an EXT opcode to precede them.
 * irqf' = unchanged
 
 ***
-# ALU Opcodes are below - all operate in one cycle (after EXT for ISA5)
+# ALU Opcodes are below - these can be multi-cycle
 ***
 
 ## ADD      0x30              Signed Add RB to RA with carry out
