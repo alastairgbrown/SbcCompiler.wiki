@@ -172,14 +172,14 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * irqf' = unchanged
 
 ## IRQ      0x18              push IRQ return address
-* RA' = RI
-* RB' = RA
-* RC' = RB
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
 * RX' = unchanged
 * RY' = unchanged
 * RK' = 0
 * RI' = unchanged
-* PC' = $next_address
+* PC' = RI
 * SLOT' = $next_address
 * pf' = 0
 * cf' = unchanged
