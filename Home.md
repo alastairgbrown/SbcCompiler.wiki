@@ -374,10 +374,24 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## MVD      0x2B              Move data from $mem(RC++) = $mem(RB++); RA--;
+## MFD      0x2B              Move forward data from $mem(RC++) = $mem(RB++); RA--;
 * RA' = RA--
 * RB' = RB++
 * RC' = RC++
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## MBD      0x2B              Move backward data from $mem(RC--) = $mem(RB--); RA--;
+* RA' = RA--
+* RB' = RB--
+* RC' = RC--
 * RX' = unchanged
 * RY' = unchanged
 * RK' = 0
