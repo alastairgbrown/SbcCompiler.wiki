@@ -39,90 +39,84 @@ executed.
 Registers or flags with a tilde (~) before mean the bitwise inverse.
 <<< means signed shift left
 
-/****************************************************************************/
+***
 Floating Point is FP20 and FP18 depending on architecture
 FP16 is 1 sign bit, 5 exponent bits and 10 (+1) mantissa bits
 FP18 is 1 sign bit, 6 exponent bits and 11 (+1) mantissa bits
 FP20 is 1 sign bit, 7 exponent bits and 12 (+1) mantissa bits
 FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 
-//////////////////////////////////////////////////////////////////////////////
-/****************************************************************************/
-OPCODE   HEX CODE          DESCRIPTION
-/****************************************************************************/
-PFX      0x00 ..0x0f       Prefix RK
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = (pf == 1) ? ((RK <<< 4) | ($inst & $mask)) : $signed($inst & $mask);
-PC' = $next_address
-SLOT' = $next_address
-pf' = 1
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+# OPCODES
 
-/****************************************************************************/
-PSH      0x10              Push to stack
-/----------------------------------------------------------------------------/
-RA' = RK
-RB' = RA
-RC' = RB
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## PFX      0x00 ..0x0f       Prefix RK
 
-/****************************************************************************/
-POP      0x11              Pop stack item
-/----------------------------------------------------------------------------/
-RA' = RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RK' = (pf == 1) ? ((RK <<< 4) | ($inst & $mask)) : $signed($inst & $mask);
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 1
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-SWP      0x12              Swap Stack
-/----------------------------------------------------------------------------/
-RA' = RB
-RB' = RA
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## PSH      0x10              Push to stack
 
-/****************************************************************************/
-DUP      0x13              Duplicate Stack
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = RA
-RC' = RB
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+* RA' = RK
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## POP      0x11              Pop stack item
+
+* RA' = RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## SWP      0x12              Swap Stack
+
+* RA' = RB
+* RB' = RA
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## DUP      0x13              Duplicate Stack
+
+* RA' = unchanged
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
 /****************************************************************************/
 JMP      0x14              Jump to RK
