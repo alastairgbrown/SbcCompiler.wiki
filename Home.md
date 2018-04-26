@@ -54,6 +54,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = unchanged
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = (pf == 1) ? ((RK <<< 4) | ($inst & $mask)) : $signed($inst & $mask);
 * PC' = $next_address
 * SLOT' = $next_address
@@ -68,6 +69,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = RA
 * RC' = RB
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -82,6 +84,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = RC
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -96,6 +99,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = RA
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -110,6 +114,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = RA
 * RC' = RB
 * RX' = unchanged
+* RY' = unchanged
 * RK' = 0
 * PC' = $next_address
 * SLOT' = $next_address
@@ -118,127 +123,129 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * ef' = 0
 * irqf' = unchanged
 
-/****************************************************************************/
-JMP      0x14              Jump to RK
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-{PC', SLOT'} = RK
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## JMP      0x14              Jump to RK
 
-/****************************************************************************/
-JPZ      0x15              Jump if RA==0 to RK
-/----------------------------------------------------------------------------/
-RA' = (RA == 0) ? RB : RA
-RB' = (RA == 0) ? RC : RB
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-{PC', SLOT'} = (RA == 0) ? RK : $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* {PC', SLOT'} = RK
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-JSR      0x16              Jump to subroutine
-/----------------------------------------------------------------------------/
-RA' = $next_address
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-{PC', SLOT'} = RA
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## JPZ      0x15              Jump if RA==0 to RK
 
-/****************************************************************************/
-NOP      0x17              No-Operation
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = unchanged
-cf' = unchanged
-ef' = unchanged
-irqf' = unchanged
+* RA' = (RA == 0) ? RB : RA
+* RB' = (RA == 0) ? RC : RB
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* {PC', SLOT'} = (RA == 0) ? RK : $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-IRQ      0x18              push IRQ return address
-/----------------------------------------------------------------------------/
-RA' = RI
-RB' = RA
-RC' = RB
-RX' = unchanged
-RK' = 0
-RI' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = 0
+## JSR      0x16              Jump to subroutine
 
-/****************************************************************************/
-ZEQ      0x19              Test for RA == 0
-/----------------------------------------------------------------------------/
-RA' = (RA == 0) ? 1 : 0
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+* RA' = $next_address
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* {PC', SLOT'} = RA
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
+## NOP      0x17              No-Operation
+
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RK' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = unchanged
+* cf' = unchanged
+* ef' = unchanged
+* irqf' = unchanged
+
+## IRQ      0x18              push IRQ return address
+
+* RA' = RI
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* RI' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = 0
+
+## ZEQ      0x19              Test for RA == 0
+
+* RA' = (RA == 0) ? 1 : 0
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+***
 After EXT opcode (only exists in 5 bit opcode set) the following 5 bit opcode
 is the ALU opcode.  In the 6 bit opcode set the ALU are functions 0x30->0x3f
 and do not need an EXT opcode to precede them.
 
-/****************************************************************************/
-EXT      0x1F              Extend Opcode (not needed for ISA6)
-/----------------------------------------------------------------------------/
-RA' = unchanged
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = unchanged
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = if ISA5 then 1 else n/a
-irqf' = unchanged
+## EXT      0x1F              Extend Opcode (not needed for ISA6)
 
-/****************************************************************************/
-LDX      0x20              Load RA from $mem(RX+RK)
-/----------------------------------------------------------------------------/
-RA' = $mem(RX + $signed(RK))
-RB' = RA
-RC' = RB
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+* RA' = unchanged
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = unchanged
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = if ISA5 then 1 else n/a
+* irqf' = unchanged
+
+***
+
+## LDX      0x20              Load RA from $mem(RX+RK)
+
+* RA' = $mem(RX + $signed(RK))
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
 /****************************************************************************/
 STX      0x21              Store RA to $mem(RX+RK)
