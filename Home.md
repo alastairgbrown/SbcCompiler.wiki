@@ -388,7 +388,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## MBD      0x2B              Move backward data from $mem(RC--) = $mem(RB--); RA--;
+## MBD      0x2C              Move backward data from $mem(RC--) = $mem(RB--); RA--;
 * RA' = RA--
 * RB' = RB--
 * RC' = RC--
