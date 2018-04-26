@@ -162,6 +162,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RB' = unchanged
 * RC' = unchanged
 * RX' = unchanged
+* RY' = unchanged
 * RK' = unchanged
 * PC' = $next_address
 * SLOT' = $next_address
@@ -386,7 +387,7 @@ and do not need an EXT opcode to precede them.
 * irqf' = unchanged
 
 ***
-ALU Opcodes are below - all operate in one cycle (after EXT for ISA5)
+# ALU Opcodes are below - all operate in one cycle (after EXT for ISA5)
 ***
 
 ## ADD      0x30              Signed Add RB to RA with carry out
@@ -403,95 +404,88 @@ ALU Opcodes are below - all operate in one cycle (after EXT for ISA5)
 * ef' = 0
 * irqf' = unchanged
 
-/****************************************************************************/
-SUB      0x31              Signed Subtract RB from RA with carry out
-/----------------------------------------------------------------------------/
-RA' = $signed(RB) + $signed(~RA) + 1
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = carry out
-ef' = 0
-irqf' = unchanged
+## SUB      0x31              Signed Subtract RB from RA with carry out
+* RA' = $signed(RB) + $signed(~RA) + 1
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = carry out
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-AGB      0x32              Test for RA > RB
-/----------------------------------------------------------------------------/
-RA' = (RA > RB) ? 1 : 0
-RB' = unchanged
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## AGB      0x32              Test for RA > RB
+* RA' = (RA > RB) ? 1 : 0
+* RB' = unchanged
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-AND      0x33              Logical bitwise AND of RA and RB
-/----------------------------------------------------------------------------/
-RA' = RA & RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## AND      0x33              Logical bitwise AND of RA and RB
+* RA' = RA & RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-IOR      0x34              Logical bitwise OR of RA and RB
-/----------------------------------------------------------------------------/
-RA' = RA | RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## IOR      0x34              Logical bitwise OR of RA and RB
+* RA' = RA | RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-XOR      0x35              Logical bitwise eclusive or of RA and RB
-/----------------------------------------------------------------------------/
-RA' = RA ^ RB
-RB' = RC
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## XOR      0x35              Logical bitwise eclusive or of RA and RB
+* RA' = RA ^ RB
+* RB' = RC
+* RC' = unchanged
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
-/****************************************************************************/
-MLT      0x36              Full signed multply of RB and RA
-/----------------------------------------------------------------------------/
-RA' = $msb($signed(RB) * $signed(RA)) 
-RB' = $lsb($signed(RB) * $signed(RA))
-RC' = unchanged
-RX' = unchanged
-RK' = 0
-PC' = $next_address
-SLOT' = $next_address
-pf' = 0
-cf' = unchanged
-ef' = 0
-irqf' = unchanged
+## MLT      0x36              Full signed multply of RB and RA
+* RA' = $msb($signed(RB) * $signed(RA)) 
+* RB' = $lsb($signed(RB) * $signed(RA))
+* RC' = unchanged
+* RX' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
 
 /****************************************************************************/
 DIV      0x37              Full signed divide of RB and RA
