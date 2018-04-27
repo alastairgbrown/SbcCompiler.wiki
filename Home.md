@@ -171,7 +171,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * ef' = unchanged
 * irqf' = unchanged
 
-## IRQ      0x18              push IRQ return address
+## RTI      0x18              Return from Interrupt
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -179,8 +179,7 @@ FP32 is 1 sign bit, 8 exponent bits and 23 (+1) mantissa bits
 * RY' = unchanged
 * RK' = 0
 * RI' = unchanged
-* PC' = RI
-* SLOT' = $next_address
+* {PC', SLOT'} = RI
 * pf' = 0
 * cf' = unchanged
 * ef' = 0
