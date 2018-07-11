@@ -247,9 +247,23 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## SWX      0x22              Swap RA and RX
+## PUX      0x22              Push RX
 * RA' = RX
-* RB' = unchanged
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## POX      0x23              Pop RX
+* RA' = RB
+* RB' = RC
 * RC' = unchanged
 * RX' = RA
 * RY' = unchanged
@@ -261,7 +275,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## AKX      0x23              Add RK to RX
+## AKX      0x24              Add RK to RX
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -275,7 +289,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## LDY      0x24              Load RA from $mem(RY+RK)
+## LDY      0x25              Load RA from $mem(RY+RK)
 * RA' = $mem(RY + $signed(RK))
 * RB' = RA
 * RC' = RB
@@ -289,7 +303,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## STY      0x25              Store RA to $mem(RY+RK)
+## STY      0x26              Store RA to $mem(RY+RK)
 * RA' = RB
 * RB' = RC
 * RC' = unchanged
@@ -303,9 +317,23 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## SWY      0x26              Swap RA and RY
+## PUY      0x27              Push RY
 * RA' = RY
-* RB' = unchanged
+* RB' = RA
+* RC' = RB
+* RX' = unchanged
+* RY' = unchanged
+* RK' = 0
+* PC' = $next_address
+* SLOT' = $next_address
+* pf' = 0
+* cf' = unchanged
+* ef' = 0
+* irqf' = unchanged
+
+## POY      0x28              Pop RY
+* RA' = RB
+* RB' = RC
 * RC' = unchanged
 * RX' = unchanged
 * RY' = RA
@@ -317,7 +345,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## AKY      0x27              Add RK to RY
+## AKY      0x29              Add RK to RY
 * RA' = unchanged
 * RB' = unchanged
 * RC' = unchanged
@@ -331,7 +359,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## LDA      0x28              Load RA from $mem(RA+RK)
+## LDA      0x2A              Load RA from $mem(RA+RK)
 * RA' = $mem(RA + $signed(RK))
 * RB' = unchanged
 * RC' = unchanged
@@ -345,7 +373,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## STA      0x29              Store RB to $mem(RA+RK)
+## STA      0x2B              Store RB to $mem(RA+RK)
 * RA' = RC
 * RB' = unchanged
 * RC' = unchanged
@@ -359,7 +387,7 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## AKA      0x2A              Add RK to RA
+## AKA      0x2C              Add RK to RA
 * RA' = RA + $signed(RK)
 * RB' = unchanged
 * RC' = unchanged
@@ -373,29 +401,29 @@ and do not need an EXT opcode to precede them.
 * ef' = 0
 * irqf' = unchanged
 
-## MFD      0x2B              Move forward data from $mem(RC++) = $mem(RB++); RA--;
-* RA' = RA--
-* RB' = RB++
-* RC' = RC++
+## MFD      0x2D              Move forward data from $mem(RC++) = $mem(RB++); RA--;
+* RA' = RA == 0 ? unchanged : RA - 1
+* RB' = RA == 0 ? unchanged : RB + 1
+* RC' = RA == 0 ? unchanged : RC + 1
 * RX' = unchanged
 * RY' = unchanged
 * RK' = 0
-* PC' = $next_address
-* SLOT' = $next_address
+* PC' = RA == 0 ? $next_address : unchanged
+* SLOT' = RA == 0 ? $next_address : unchanged
 * pf' = 0
 * cf' = unchanged
 * ef' = 0
 * irqf' = unchanged
 
-## MBD      0x2C              Move backward data from $mem(RC--) = $mem(RB--); RA--;
-* RA' = RA--
-* RB' = RB--
-* RC' = RC--
+## MBD      0x2E              Move backward data from $mem(RC--) = $mem(RB--); RA--;
+* RA' = RA == 0 ? unchanged : RA - 1
+* RB' = RA == 0 ? unchanged : RB - 1
+* RC' = RA == 0 ? unchanged : RC - 1
 * RX' = unchanged
 * RY' = unchanged
 * RK' = 0
-* PC' = $next_address
-* SLOT' = $next_address
+* PC' = RA == 0 ? $next_address : unchanged
+* SLOT' = RA == 0 ? $next_address : unchanged
 * pf' = 0
 * cf' = unchanged
 * ef' = 0
@@ -623,18 +651,17 @@ and do not need an EXT opcode to precede them.
 ***
         PFX0 = 0x00,    PSH = 0x10,     LDX = 0x20,      ADD = 0x30,     
         PFX1 = 0x01,    POP = 0x11,     STX = 0x21,      SUB = 0x31,
-        PFX2 = 0x02,    SWP = 0x12,     SWX = 0x22,      AGB = 0x32,
-        PFX3 = 0x03,    DUP = 0x13,     AKX = 0x23,      AND = 0x33,
-        PFX4 = 0x04,    JMP = 0x14,     LDY = 0x24,      IOR = 0x34,
-        PFX5 = 0x05,    JPZ = 0x15,     STY = 0x25,      XOR = 0x35,
-        PFX6 = 0x06,    JSR = 0x16,     SWY = 0x26,      MLT = 0x36,
-        PFX7 = 0x07,    NOP = 0x17,     AKY = 0x27,      DIV = 0x37,
-        PFX8 = 0x08,    IRQ = 0x18,     LDA = 0x28,      SHR = 0x38,
-        PFX9 = 0x09,    ZEQ = 0x19,     STA = 0x29,      SHL = 0x39,
-        PFXA = 0x0A,                    AKA = 0x2A,       
-        PFXB = 0x0B,                    MFD = 0x2B,      FPA = 0x3B,
-        PFXC = 0x0C,                    MBD = 0x2C,      FPM = 0x3C,
-        PFXD = 0x0D,                                     FPD = 0x3D,
-        PFXE = 0x0E,                                     I2F = 0x3E,
+        PFX2 = 0x02,    SWP = 0x12,     PUX = 0x22,      AGB = 0x32,
+        PFX3 = 0x03,    DUP = 0x13,     POX = 0x23,      AND = 0x33,
+        PFX4 = 0x04,    JMP = 0x14,     AKX = 0x24,      IOR = 0x34,
+        PFX5 = 0x05,    JPZ = 0x15,     LDY = 0x25,      XOR = 0x35,
+        PFX6 = 0x06,    JSR = 0x16,     STY = 0x26,      MLT = 0x36,
+        PFX7 = 0x07,    NOP = 0x17,     PUY = 0x27,      DIV = 0x37,
+        PFX8 = 0x08,    IRQ = 0x18,     POY = 0x28,      SHR = 0x38,
+        PFX9 = 0x09,    ZEQ = 0x19,     AKY = 0x29,      SHL = 0x39,
+        PFXA = 0x0A,                    LDA = 0x2A,
+        PFXB = 0x0B,                    STA = 0x2B,      FPA = 0x3B,
+        PFXC = 0x0C,                    AKA = 0x2C,      FPM = 0x3C,
+        PFXD = 0x0D,                    MFD = 0x2D,      FPD = 0x3D,
+        PFXE = 0x0E,                    MBD = 0x2E,      I2F = 0x3E,
         PFXF = 0x0F,    EXT = 0x1F,                      F2I = 0x3F,
-
